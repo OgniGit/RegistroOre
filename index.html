@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registro ore</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5a3de0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Registro ore">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-a:#f1edff; --bg-b:#e4f6f3; --bg-c:#fff0e2;
+  --panel:#ffffff; --ink:#1d1a36; --muted:#5f5b80; --line:#e0dbf4; --track:#e8e4f8;
+  --servizio:#0a8f77; --abbuono:#d96b0c; --totale:#6a4cf0; --studi:#d6336f;
+  --sv-1:#0a8c74; --sv-2:#17c0a3;
+  --ab-1:#c95c07; --ab-2:#f59d3a;
+  --to-1:#5a3de0; --to-2:#8466f8;
+  --st-1:#c42b62; --st-2:#f2659d;
+  --btn-1:#6a4cf0; --btn-2:#3d82f6;
+  --focus:#6a4cf0; --danger:#c8372d;
+  --shadow:0 8px 24px rgba(90,60,200,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg-a:#16132e; --bg-b:#0e2330; --bg-c:#2a1a24;
+    --panel:#201d3d; --ink:#f0eeff; --muted:#aaa6d2; --line:#38336a; --track:#2c2850;
+    --servizio:#35d9b6; --abbuono:#ffb057; --totale:#a692ff; --studi:#ff78a7;
+    --focus:#a692ff; --danger:#ff8a7d;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;
+  background:linear-gradient(150deg,var(--bg-a) 0%,var(--bg-b) 55%,var(--bg-c) 100%) fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+h1,h2,h3,nav button,.btn,.figures strong{font-family:"Plus Jakarta Sans","IBM Plex Sans",system-ui,sans-serif}
+
+/* intestazione */
+.hero{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:22px 24px;margin-bottom:16px;border-radius:22px;color:#fff;
+  background:radial-gradient(circle at 10% 125%,rgba(255,255,255,.25) 0,transparent 42%),radial-gradient(circle at 92% -25%,rgba(255,196,110,.55) 0,transparent 48%),linear-gradient(120deg,#5a3de0,#3d82f6 55%,#12b69a);
+  box-shadow:0 16px 36px rgba(80,60,200,.30)}
+.hero h1{font-size:28px;font-weight:800;margin:0;letter-spacing:-.02em}
+.hero p{margin:2px 0 0;opacity:.92}
+.sy{display:flex;align-items:center;gap:10px}
+.sy label{color:#fff;opacity:.95;margin:0;font-size:13px}
+.sy select{width:auto;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;font-weight:700}
+.sy select option{color:#1d1a36;background:#fff}
+.sy select:focus{box-shadow:0 0 0 3px rgba(255,255,255,.4);border-color:#fff}
+
+h2{font-size:18px;font-weight:700;margin:28px 0 12px;letter-spacing:-.01em}
+h2::before{content:"";display:inline-block;width:6px;height:18px;border-radius:3px;margin-right:10px;vertical-align:-3px;background:linear-gradient(var(--totale),var(--servizio))}
+h3{font-size:16px;font-weight:700;margin:0 0 4px}
+.muted{color:var(--muted)}
+
+/* campi */
+select,input,textarea,button{font:inherit;color:inherit}
+select,input,textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--totale);box-shadow:0 0 0 3px color-mix(in srgb,var(--totale) 24%,transparent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:18px 0 10px}
+.toolbar>div{min-width:180px}
+
+/* pulsanti */
+.btn{border:0;border-radius:999px;padding:10px 20px;cursor:pointer;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--btn-1),var(--btn-2));box-shadow:0 6px 16px rgba(80,60,230,.32);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(80,60,230,.38)}
+.btn.ghost{background:var(--panel);color:var(--totale);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--totale);background:color-mix(in srgb,var(--totale) 8%,var(--panel))}
+.link{background:none;border:0;padding:2px 8px;border-radius:999px;color:var(--totale);cursor:pointer;font-weight:600}
+.link:hover{background:color-mix(in srgb,var(--totale) 12%,transparent)}
+.link.del{color:var(--danger)}
+.link.del:hover{background:color-mix(in srgb,var(--danger) 12%,transparent)}
+
+/* schede */
+nav{display:flex;gap:6px;padding:6px;margin-bottom:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);overflow-x:auto}
+nav button{background:none;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
+nav button:hover{background:color-mix(in srgb,var(--totale) 10%,transparent);color:var(--ink)}
+nav button[aria-selected="true"]{color:#fff;background:linear-gradient(120deg,var(--btn-1),var(--btn-2));box-shadow:0 4px 12px rgba(90,60,230,.35)}
+
+/* contenitori */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.panel.annual{border-top:5px solid var(--totale)}
+.panel.monthly{border-top:5px solid var(--servizio)}
+.panel+.panel{margin-top:16px}
+.empty{padding:24px;color:var(--muted);text-align:center}
+
+/* tessere dei totali */
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.figures>div{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.15)}
+.figures>div::after{content:"";position:absolute;right:-20px;top:-20px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.18)}
+.figures strong{display:block;font-size:32px;font-weight:800;line-height:1.1}
+.figures span{font-size:13px;font-weight:600}
+.f-s{background:linear-gradient(135deg,var(--sv-1),var(--sv-2))}
+.f-a{background:linear-gradient(135deg,var(--ab-1),var(--ab-2))}
+.f-t{background:linear-gradient(135deg,var(--to-1),var(--to-2))}
+.f-p{background:linear-gradient(135deg,var(--st-1),var(--st-2))}
+
+/* tabelle */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:700;font-size:13px;color:var(--totale);background:color-mix(in srgb,var(--totale) 9%,var(--panel))}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--totale) 3.5%,transparent)}
+tbody tr:hover td{background:color-mix(in srgb,var(--servizio) 9%,transparent)}
+tr:last-child td{border-bottom:0}
+tr.sel td{background:color-mix(in srgb,var(--totale) 16%,transparent)!important}
+td.n,th.n{text-align:right}
+td.b{font-weight:700}
+td.bar{min-width:170px}
+tfoot td{font-weight:700;border-top:2px solid var(--line);background:color-mix(in srgb,var(--totale) 9%,var(--panel))}
+
+/* barre */
+.track{position:relative;display:flex;height:14px;background:var(--track);border-radius:999px}
+.track i{display:block;height:100%}
+.track i.s1{background:linear-gradient(90deg,var(--sv-1),var(--sv-2));border-radius:999px 0 0 999px}
+.track i.s2{background:linear-gradient(90deg,var(--ab-1),var(--ab-2));border-radius:0 999px 999px 0}
+.track b.mark{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink)}
+.track.big{height:20px;overflow:hidden}
+.track.big i.s1{border-radius:999px;background:linear-gradient(90deg,var(--to-1),var(--sv-2));transition:width .5s ease}
+.prog p{margin:10px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:10px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:50%;background:var(--sv-2);vertical-align:-1px}
+.legend span.a::before{background:var(--ab-2)}
+.legend span.g::before{width:3px;height:14px;border-radius:2px;background:var(--ink);vertical-align:-3px}
+.legend span.t::before{background:color-mix(in srgb,var(--servizio) 30%,var(--panel));border:2px solid var(--servizio)}
+
+/* calendario */
+.cal-nav{display:flex;align-items:center;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.cal-nav h2{margin:0;flex:1;min-width:170px}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-head div{text-align:center;font-size:13px;font-weight:700;color:var(--totale);padding:6px 0}
+.cal-head div.we{color:var(--studi)}
+.cal-empty{min-height:72px}
+.cal-day{min-height:72px;display:flex;flex-direction:column;gap:2px;overflow:hidden;text-align:left;padding:8px;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:transform .12s,box-shadow .12s}
+.cal-day:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cal-day .d{font-weight:700}
+.cal-day .h{font-weight:700;font-size:13px;color:var(--servizio)}
+.cal-day .s{font-size:12px;font-weight:600;color:var(--studi)}
+.cal-day.has{background:linear-gradient(160deg,color-mix(in srgb,var(--servizio) 26%,var(--panel)),color-mix(in srgb,var(--totale) 14%,var(--panel)));border-color:var(--servizio)}
+.cal-day.today{box-shadow:inset 0 0 0 2px var(--totale)}
+.cal-day.today .d{color:var(--totale)}
+.cal-day.picked{outline:3px solid var(--abbuono);outline-offset:1px}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:11px 20px;border-radius:999px;color:#fff;font-weight:600;background:linear-gradient(120deg,var(--btn-1),var(--btn-2));box-shadow:0 10px 24px rgba(60,50,200,.4);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+body.busy .wrap{opacity:.6;pointer-events:none}
+main>*{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:520px){
+  .hero{padding:18px}.hero h1{font-size:23px}
+  .cal-day{min-height:56px;padding:5px}.cal-day .s{display:none}.cal-empty{min-height:56px}
+  .figures strong{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){main>*{animation:none}.btn,.cal-day,#toast,.track.big i.s1{transition:none}}
+.panel.warn{border-top:5px solid var(--danger);margin-top:12px}
+ul.cases{margin:8px 0 0;padding-left:20px}
+ul.cases li{margin:4px 0}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(20,10,60,.55)}
+.sheet[hidden]{display:none}
+.sheet-card{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--panel);border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(20,10,80,.4)}
+.sheet-card .btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:10px}
+.sheet-card textarea{width:100%;min-height:110px;font:12px/1.4 monospace;margin:8px 0}
+.sheet-card summary{cursor:pointer;font-weight:600}
+#toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div><h1>Registro ore</h1><p>Ore, studi biblici e obiettivi dell'anno di servizio</p></div>
+    <div class="sy"><label for="sy">Anno di servizio</label><select id="sy" onchange="setSY(this.value)"></select></div>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+  <main id="view"><p class="empty">Caricamento…</p></main>
+</div>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const ORDINE=[9,10,11,12,1,2,3,4,5,6,7,8]; // l'anno di servizio va da settembre ad agosto
+const TABS=[['registro','Registro'],['calendario','Calendario'],['mensile','Dashboard mensile'],['annuale','Dashboard annuale'],['obiettivi','Obiettivi'],['dati','Dati e backup']];
+const nf=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
+const fmt=n=>nf.format(n||0);
+
+const S={data:{entries:[],goals:[]},sy:curSY(),tab:'registro',month:null,filter:'',editId:null,lastDate:null,cal:{y:new Date().getFullYear(),m:new Date().getMonth()+1},calDay:null};
+
+/* ---------- utilità ---------- */
+function curSY(){const d=new Date();return d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;}
+function syOf(iso){const y=+iso.slice(0,4),m=+iso.slice(5,7);return m>=9?y:y-1;}
+function syLabel(sy){return sy+'/'+String(sy+1).slice(2);}
+function monthsOf(sy){return ORDINE.map(m=>{const y=m>=9?sy:sy+1;return{m,y,key:y+'-'+String(m).padStart(2,'0')};});}
+function mLabel(o){return MESI[o.m-1]+' '+o.y;}
+function pad(n){return String(n).padStart(2,'0');}
+function todayIso(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function fmtDate(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function parseNum(v){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;}
+function $(id){return document.getElementById(id);}
+/* ---------- archivio sul dispositivo (localStorage) ---------- */
+const KEY='registroOre.v1',KEY_BK='registroOre.lastBackup',KEY_FIRST='registroOre.firstUse';
+const clone=o=>JSON.parse(JSON.stringify(o));
+function uid(){return (typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
+function num(v){const n=Number(String(v).replace(',','.'));return isNaN(n)?0:n;}
+let memFallback=null,persistFail=false,persisted=null,persistTried=false;
+
+// ogni operazione rilegge l'archivio: se l'app è aperta in due finestre non si sovrascrivono a vicenda
+function readStore(){
+  if(persistFail&&memFallback)return memFallback;
+  let raw=null;
+  try{raw=localStorage.getItem(KEY);}catch(e){}
+  if(raw){
+    try{const d=JSON.parse(raw);if(d&&Array.isArray(d.entries)&&Array.isArray(d.goals))return d;}
+    catch(e){try{localStorage.setItem(KEY+'.corrotto',raw);}catch(e2){}} // un archivio illeggibile non viene mai sovrascritto senza una copia
+  }
+  return memFallback||{entries:[],goals:[]};
+}
+function dbLoad(){return readStore();}
+function commit(d){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(d));persistFail=false;
+    if(!localStorage.getItem(KEY_FIRST))localStorage.setItem(KEY_FIRST,todayIso());
+  }catch(e){persistFail=true;}
+  memFallback=d;
+  if(!persistTried){persistTried=true;askPersist();}
+}
+async function askPersist(){
+  try{
+    if(navigator.storage&&navigator.storage.persisted){
+      persisted=await navigator.storage.persisted();
+      if(!persisted&&navigator.storage.persist)persisted=await navigator.storage.persist();
+    }
+  }catch(e){}
+  if(S.tab==='dati')render();
+}
+function cleanEntry(e){
+  if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(String(e.date)))return null;
+  const hours=num(e.hours),credit=num(e.credit),studies=Math.round(num(e.studies));
+  if(hours<0||credit<0||studies<0)return null;
+  return{id:String(e.id||uid()),date:String(e.date),hours,studies,credit,notes:String(e.notes||'').slice(0,500)};
+}
+function cleanGoal(g){
+  if(!g)return null;
+  const type=String(g.type),key=String(g.key).trim(),hours=num(g.hours);
+  if(type==='mensile'&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(key))return null;
+  if(type==='annuale'&&!/^\d{4}$/.test(key))return null;
+  if(type!=='mensile'&&type!=='annuale')return null;
+  return{type,key,hours};
+}
+function putGoal(d,g){
+  const i=d.goals.findIndex(x=>x.type===g.type&&x.key===g.key);
+  if(g.hours<=0){if(i>=0)d.goals.splice(i,1);return;}
+  if(i>=0)d.goals[i]=g;else d.goals.push(g);
+}
+const api={
+  getAll(){return clone(dbLoad());},
+  saveEntry(e){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(e.date)))throw new Error('Data non valida.');
+    const rec=cleanEntry(e);
+    if(!rec)throw new Error('I valori non possono essere negativi.');
+    const d=clone(dbLoad()),i=e.id?d.entries.findIndex(x=>x.id===e.id):-1;
+    if(i>=0)d.entries[i]=rec;else d.entries.push(rec);
+    commit(d);return clone(d);
+  },
+  deleteEntry(id){
+    const d=clone(dbLoad());d.entries=d.entries.filter(x=>x.id!==id);
+    commit(d);return clone(d);
+  },
+  saveGoals(list){
+    const d=clone(dbLoad());
+    list.forEach(g=>{const r=cleanGoal(g);if(!r)throw new Error('Obiettivo non valido.');putGoal(d,r);});
+    commit(d);return clone(d);
+  },
+  importData(obj){
+    if(!obj||typeof obj!=='object')throw new Error('File non valido.');
+    const d=clone(dbLoad());let ne=0,ng=0;
+    (Array.isArray(obj.entries)?obj.entries:[]).forEach(e=>{
+      const r=cleanEntry(e);if(!r)return;
+      const i=d.entries.findIndex(x=>x.id===r.id);
+      if(i>=0)d.entries[i]=r;else d.entries.push(r);
+      ne++;
+    });
+    (Array.isArray(obj.goals)?obj.goals:[]).forEach(g=>{const r=cleanGoal(g);if(!r)return;putGoal(d,r);ng++;});
+    if(!ne&&!ng)throw new Error('Nessun dato valido trovato nel file.');
+    commit(d);return{data:clone(d),entries:ne,goals:ng};
+  },
+  clearAll(){const d={entries:[],goals:[]};commit(d);return clone(d);}
+};
+function run(fn,...a){return new Promise((ok,ko)=>{try{ok(api[fn](...a));}catch(e){ko(e);}});}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200);}
+function errMsg(e){return 'Operazione non riuscita: '+((e&&e.message)||e);}
+
+/* ---------- calcoli ---------- */
+const entriesOf=sy=>S.data.entries.filter(e=>syOf(e.date)===sy);
+function goal(type,key){const g=S.data.goals.find(g=>g.type===type&&g.key===String(key));return g?g.hours:0;}
+function monthStats(sy){
+  const map={};monthsOf(sy).forEach(o=>map[o.key]={hours:0,credit:0,studies:0});
+  entriesOf(sy).forEach(e=>{const s=map[e.date.slice(0,7)];if(s){s.hours+=e.hours;s.credit+=e.credit;s.studies+=e.studies;}});
+  return map;
+}
+function totals(sy){
+  const t={hours:0,credit:0,studies:0};
+  entriesOf(sy).forEach(e=>{t.hours+=e.hours;t.credit+=e.credit;t.studies+=e.studies;});
+  return t;
+}
+function monthsLeft(sy){ // mesi rimasti, compreso quello in corso
+  const c=curSY();if(sy<c)return 0;if(sy>c)return 12;
+  return 12-ORDINE.indexOf(new Date().getMonth()+1);
+}
+function allYears(){
+  const s=new Set([curSY(),curSY()+1]);
+  S.data.entries.forEach(e=>s.add(syOf(e.date)));
+  S.data.goals.filter(g=>g.type==='annuale').forEach(g=>s.add(+g.key));
+  return [...s].sort((a,b)=>b-a);
+}
+
+/* ---------- componenti ---------- */
+function figures(h,c,st){
+  return `<div class="figures">
+    <div class="f-s"><strong>${fmt(h)}</strong><span>Ore di servizio</span></div>
+    <div class="f-a"><strong>${fmt(c)}</strong><span>Ore abbuono</span></div>
+    <div class="f-t"><strong>${fmt(h+c)}</strong><span>Ore totali</span></div>
+    <div class="f-p"><strong>${st}</strong><span>Studi biblici</span></div>
+  </div>`;
+}
+function progress(done,g,nome){
+  if(!g)return `<p class="muted">Nessun obiettivo ${nome}. Puoi impostarlo nella scheda Obiettivi.</p>`;
+  const pct=done/g*100,left=g-done;
+  return `<div class="prog"><div class="track big"><i class="s1" style="width:${Math.min(100,pct)}%"></i></div>
+    <p><b>${fmt(done)}</b> ore su ${fmt(g)} (${Math.round(pct)}%). ${left>0?'Mancano <b>'+fmt(left)+'</b> ore.':'Obiettivo raggiunto.'}</p></div>`;
+}
+function stack(h,c,g,scale){
+  const w=v=>(scale?Math.min(100,v/scale*100):0)+'%';
+  return `<div class="track"><i class="s1" style="width:${w(h)}"></i><i class="s2" style="width:${w(c)}"></i>${g?`<b class="mark" style="left:${w(g)}"></b>`:''}</div>`;
+}
+const legend='<div class="legend"><span>Ore di servizio</span><span class="a">Ore abbuono</span><span class="g">Obiettivo mensile</span></div>';
+function monthTable(sy,selKey){
+  const st=monthStats(sy),ms=monthsOf(sy);
+  let scale=1;ms.forEach(o=>{scale=Math.max(scale,st[o.key].hours+st[o.key].credit,goal('mensile',o.key));});
+  let th=0,tc=0,ts=0,tg=0;
+  const rows=ms.map(o=>{
+    const s=st[o.key],g=goal('mensile',o.key);th+=s.hours;tc+=s.credit;ts+=s.studies;tg+=g;
+    return `<tr class="${o.key===selKey?'sel':''}"><td>${mLabel(o)}</td><td class="n">${fmt(s.hours)}</td><td class="n">${fmt(s.credit)}</td><td class="n b">${fmt(s.hours+s.credit)}</td><td class="n">${s.studies}</td><td class="n">${g?fmt(g):'-'}</td><td class="bar">${stack(s.hours,s.credit,g,scale)}</td></tr>`;
+  }).join('');
+  return `${legend}<div class="tablewrap"><table><thead><tr><th>Mese</th><th class="n">Servizio</th><th class="n">Abbuono</th><th class="n">Totale</th><th class="n">Studi</th><th class="n">Obiettivo</th><th></th></tr></thead>
+  <tbody>${rows}</tbody><tfoot><tr><td>Anno ${syLabel(sy)}</td><td class="n">${fmt(th)}</td><td class="n">${fmt(tc)}</td><td class="n">${fmt(th+tc)}</td><td class="n">${ts}</td><td class="n">${tg?fmt(tg):'-'}</td><td></td></tr></tfoot></table></div>`;
+}
+
+/* ---------- viste ---------- */
+function viewRegistro(){
+  const ed=S.editId?S.data.entries.find(x=>x.id===S.editId):null;
+  const list=entriesOf(S.sy).filter(x=>!S.filter||x.date.slice(0,7)===S.filter).sort((a,b)=>b.date.localeCompare(a.date));
+  const opts=monthsOf(S.sy).map(o=>`<option value="${o.key}" ${S.filter===o.key?'selected':''}>${mLabel(o)}</option>`).join('');
+  const rows=list.map(e=>`<tr><td>${fmtDate(e.date)}</td><td class="n">${fmt(e.hours)}</td><td class="n">${fmt(e.credit)}</td><td class="n">${e.studies}</td><td>${esc(e.notes)}</td>
+    <td style="white-space:nowrap"><button class="link" onclick="startEdit('${e.id}')">Modifica</button><button class="link del" onclick="delEntry('${e.id}')">Elimina</button></td></tr>`).join('');
+  return `<h2>${ed?'Modifica attività':'Nuova attività'}</h2>
+  <form class="panel" onsubmit="submitEntry(event)">
+    <div class="grid">
+      <div><label for="f-date">Data</label><input id="f-date" type="date" required value="${ed?ed.date:(S.lastDate||todayIso())}"></div>
+      <div><label for="f-hours">Ore di servizio</label><input id="f-hours" inputmode="decimal" placeholder="0" value="${ed&&ed.hours?ed.hours:''}"></div>
+      <div><label for="f-credit">Ore abbuono</label><input id="f-credit" inputmode="decimal" placeholder="0" value="${ed&&ed.credit?ed.credit:''}"></div>
+      <div><label for="f-studies">Numero studi biblici</label><input id="f-studies" type="number" min="0" step="1" placeholder="0" value="${ed&&ed.studies?ed.studies:''}"></div>
+      <div class="full"><label for="f-notes">Note</label><textarea id="f-notes" rows="2" maxlength="500">${ed?esc(ed.notes):''}</textarea></div>
+    </div>
+    <div class="actions"><button class="btn" type="submit">${ed?'Salva modifiche':'Aggiungi'}</button>${ed?'<button class="btn ghost" type="button" onclick="cancelEdit()">Annulla</button>':''}</div>
+  </form>
+  <div class="toolbar"><h2 style="margin:0;flex:1">Attività ${syLabel(S.sy)}</h2>
+    <div><label for="flt">Mese</label><select id="flt" onchange="S.filter=this.value;render()"><option value="">Tutti i mesi</option>${opts}</select></div></div>
+  ${list.length?`<div class="tablewrap"><table><thead><tr><th>Data</th><th class="n">Servizio</th><th class="n">Abbuono</th><th class="n">Studi</th><th>Note</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+  :'<div class="panel empty">Nessuna attività in questo periodo. Aggiungine una con il modulo qui sopra.</div>'}`;
+}
+
+function ensureMonth(){
+  const ms=monthsOf(S.sy);
+  if(S.month&&ms.some(o=>o.key===S.month))return;
+  const n=new Date(),k=n.getFullYear()+'-'+pad(n.getMonth()+1);
+  S.month=ms.some(o=>o.key===k)?k:ms[0].key;
+}
+function viewMensile(){
+  ensureMonth();
+  const ms=monthsOf(S.sy),o=ms.find(x=>x.key===S.month),s=monthStats(S.sy)[o.key];
+  const tot=s.hours+s.credit,g=goal('mensile',o.key),left=g-tot;
+  const n=new Date(),isCur=o.key===n.getFullYear()+'-'+pad(n.getMonth()+1);
+  let pace='';
+  if(isCur&&g&&left>0){const dl=new Date(o.y,o.m,0).getDate()-n.getDate()+1;pace=`<p class="muted">Per chiudere il mese servono circa ${fmt(left/dl)} ore al giorno nei ${dl} giorni rimasti, oggi compreso.</p>`;}
+  const list=S.data.entries.filter(e=>e.date.slice(0,7)===o.key).sort((a,b)=>a.date.localeCompare(b.date));
+  const rows=list.map(e=>`<tr><td>${fmtDate(e.date)}</td><td class="n">${fmt(e.hours)}</td><td class="n">${fmt(e.credit)}</td><td class="n">${e.studies}</td><td>${esc(e.notes)}</td></tr>`).join('');
+  const opts=ms.map(x=>`<option value="${x.key}" ${x.key===o.key?'selected':''}>${mLabel(x)}</option>`).join('');
+  return `<div class="toolbar"><div><label for="mm">Mese</label><select id="mm" onchange="S.month=this.value;render()">${opts}</select></div></div>
+  ${figures(s.hours,s.credit,s.studies)}
+  <h2>Obiettivo del mese</h2><div class="panel monthly">${progress(tot,g,'per questo mese')}${pace}</div>
+  <h2>Attività di ${mLabel(o)}</h2>
+  ${list.length?`<div class="tablewrap"><table><thead><tr><th>Data</th><th class="n">Servizio</th><th class="n">Abbuono</th><th class="n">Studi</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="panel empty">Nessuna attività registrata in questo mese.</div>'}
+  <h2>Tutto l'anno ${syLabel(S.sy)}</h2>${monthTable(S.sy,o.key)}`;
+}
+
+function viewAnnuale(){
+  const t=totals(S.sy),tot=t.hours+t.credit,g=goal('annuale',S.sy),left=g-tot,ml=monthsLeft(S.sy);
+  let pace='';
+  if(g&&left>0){pace=ml?`<p class="muted">Restano ${ml} ${ml===1?'mese':'mesi'}, compreso quello in corso: servono circa ${fmt(left/ml)} ore al mese.</p>`:'<p class="muted">L\'anno di servizio è concluso.</p>';}
+  const years=allYears().filter(y=>entriesOf(y).length||goal('annuale',y));
+  const yrows=years.map(y=>{const x=totals(y),tt=x.hours+x.credit,gg=goal('annuale',y);
+    return `<tr class="${y===S.sy?'sel':''}"><td>${syLabel(y)}</td><td class="n">${fmt(x.hours)}</td><td class="n">${fmt(x.credit)}</td><td class="n b">${fmt(tt)}</td><td class="n">${x.studies}</td><td class="n">${gg?fmt(gg):'-'}</td><td class="n">${gg?Math.round(tt/gg*100)+'%':'-'}</td></tr>`;}).join('');
+  return `<h2>Anno di servizio ${syLabel(S.sy)} (settembre ${S.sy} - agosto ${S.sy+1})</h2>
+  ${figures(t.hours,t.credit,t.studies)}
+  <h2>Obiettivo annuale</h2><div class="panel annual">${progress(tot,g,'annuale')}${pace}</div>
+  <h2>Mese per mese</h2>${monthTable(S.sy,null)}
+  ${yrows?`<h2>Confronto tra anni</h2><div class="tablewrap"><table><thead><tr><th>Anno</th><th class="n">Servizio</th><th class="n">Abbuono</th><th class="n">Totale</th><th class="n">Studi</th><th class="n">Obiettivo</th><th class="n">Raggiunto</th></tr></thead><tbody>${yrows}</tbody></table></div>`:''}`;
+}
+
+function viewObiettivi(){
+  const ms=monthsOf(S.sy),ag=goal('annuale',S.sy);
+  const inputs=ms.map(o=>{const g=goal('mensile',o.key);return `<div><label for="g-${o.key}">${mLabel(o)}</label><input id="g-${o.key}" data-goal="1" inputmode="decimal" placeholder="0" value="${g||''}" oninput="updSum()"></div>`;}).join('');
+  return `<h2>Obiettivi ${syLabel(S.sy)}</h2>
+  <p class="muted">L'obiettivo annuale e gli obiettivi mensili sono indipendenti: si impostano e si salvano separatamente. Contano la somma di ore di servizio e ore abbuono.</p>
+  <form class="panel annual" onsubmit="saveAnnualGoal(event)">
+    <h3>Obiettivo annuale</h3>
+    <p class="muted" style="margin:0 0 12px">Ore da raggiungere in tutto l'anno, da settembre ${S.sy} ad agosto ${S.sy+1}.</p>
+    <div class="grid"><div><label for="g-year">Ore</label><input id="g-year" inputmode="decimal" placeholder="0" value="${ag||''}"></div></div>
+    <div class="actions"><button class="btn" type="submit">Salva obiettivo annuale</button></div>
+  </form>
+  <form class="panel monthly" onsubmit="saveMonthlyGoals(event)">
+    <h3>Obiettivi mensili</h3>
+    <p class="muted" style="margin:0 0 12px">Un obiettivo di ore per ciascun mese. Lascia vuoto o scrivi 0 per rimuoverlo.</p>
+    <div class="grid">${inputs}</div>
+    <div class="toolbar" style="margin-bottom:0"><div><label for="g-all">Stesso valore per tutti i mesi</label><input id="g-all" inputmode="decimal" placeholder="es. 50"></div>
+      <button class="btn ghost" type="button" onclick="fillAll()">Applica ai 12 mesi</button></div>
+    <p class="muted" id="g-sum"></p>
+    <div class="actions"><button class="btn" type="submit">Salva obiettivi mensili</button></div>
+  </form>`;
+}
+
+/* ---------- calendario (settimana da lunedì) ---------- */
+const GIORNI=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+function calSync(){ // tiene il mese del calendario dentro l'anno di servizio selezionato
+  if(syOf(S.cal.y+'-'+pad(S.cal.m)+'-01')!==S.sy){
+    const n=new Date();
+    S.cal=S.sy===curSY()?{y:n.getFullYear(),m:n.getMonth()+1}:{y:S.sy,m:9};
+    S.calDay=null;
+  }
+}
+function calShift(d){
+  let m=S.cal.m+d,y=S.cal.y;
+  if(m<1){m=12;y--;}if(m>12){m=1;y++;}
+  S.cal={y,m};S.calDay=null;S.sy=syOf(y+'-'+pad(m)+'-01');S.month=null;S.filter='';render();
+}
+function calToday(){
+  const n=new Date();
+  S.cal={y:n.getFullYear(),m:n.getMonth()+1};S.calDay=todayIso();S.sy=curSY();S.month=null;S.filter='';render();
+}
+function calPick(iso){S.calDay=iso;render();}
+function editFromCal(id){S.tab='registro';startEdit(id);}
+function addFromCal(iso){S.lastDate=iso;S.editId=null;S.tab='registro';render();window.scrollTo({top:0});}
+
+function viewCalendario(){
+  const {y,m}=S.cal,key=y+'-'+pad(m),dim=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7;
+  const days={};
+  S.data.entries.forEach(e=>{
+    if(e.date.slice(0,7)!==key)return;
+    const d=days[e.date]||(days[e.date]={hours:0,credit:0,studies:0});
+    d.hours+=e.hours;d.credit+=e.credit;d.studies+=e.studies;
+  });
+  const t=todayIso();
+  let cells='';
+  for(let i=0;i<off;i++)cells+='<div class="cal-empty"></div>';
+  for(let d=1;d<=dim;d++){
+    const iso=key+'-'+pad(d),x=days[iso],picked=iso===S.calDay;
+    const info=x?`<span class="h">${fmt(x.hours+x.credit)} h</span>${x.studies?`<span class="s">${x.studies} ${x.studies===1?'studio':'studi'}</span>`:''}`:'';
+    const lab=d+' '+MESI[m-1]+(x?': '+fmt(x.hours+x.credit)+' ore, '+x.studies+' studi biblici':': nessun dato');
+    cells+=`<button type="button" class="cal-day${x?' has':''}${iso===t?' today':''}${picked?' picked':''}" aria-label="${lab}" aria-pressed="${picked}" onclick="calPick('${iso}')"><span class="d">${d}</span>${info}</button>`;
+  }
+  const sy=syOf(key+'-01'),s=monthStats(sy)[key],tot=s.hours+s.credit;
+
+  let detail='<p class="muted">Seleziona un giorno per vedere i dettagli o aggiungere un\'attività.</p>';
+  if(S.calDay&&S.calDay.slice(0,7)===key){
+    const list=S.data.entries.filter(e=>e.date===S.calDay);
+    const rows=list.map(e=>`<tr><td class="n">${fmt(e.hours)}</td><td class="n">${fmt(e.credit)}</td><td class="n">${e.studies}</td><td>${esc(e.notes)}</td>
+      <td style="white-space:nowrap"><button class="link" onclick="editFromCal('${e.id}')">Modifica</button><button class="link del" onclick="delEntry('${e.id}')">Elimina</button></td></tr>`).join('');
+    detail=`<h2>${fmtDate(S.calDay)}</h2>`+
+      (list.length?`<div class="tablewrap"><table><thead><tr><th class="n">Servizio</th><th class="n">Abbuono</th><th class="n">Studi</th><th>Note</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="panel empty">Nessuna attività in questo giorno.</div>')+
+      `<div class="actions"><button class="btn" onclick="addFromCal('${S.calDay}')">Aggiungi attività in questa data</button></div>`;
+  }
+  return `<div class="cal-nav">
+    <button class="btn ghost" onclick="calShift(-1)" aria-label="Mese precedente">Precedente</button>
+    <h2>${MESI[m-1]} ${y}</h2>
+    <button class="btn ghost" onclick="calToday()">Oggi</button>
+    <button class="btn ghost" onclick="calShift(1)" aria-label="Mese successivo">Successivo</button>
+  </div>
+  <div class="legend"><span class="t">Giorno con dati inseriti</span></div>
+  <div class="cal-head">${GIORNI.map((g,i)=>`<div class="${i>4?'we':''}">${g}</div>`).join('')}</div>
+  <div class="cal-grid">${cells}</div>
+  <h2>Riepilogo di ${MESI[m-1]} ${y}</h2>
+  ${figures(s.hours,s.credit,s.studies)}
+  <div class="panel monthly" style="margin-top:12px">${progress(tot,goal('mensile',key),'per questo mese')}</div>
+  <div id="cal-detail">${detail}</div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${S.tab===k}" onclick="setTab('${k}')">${l}</button>`).join('');
+  $('sy').innerHTML=allYears().map(y=>`<option value="${y}" ${y===S.sy?'selected':''}>${syLabel(y)}</option>`).join('');
+  const v={registro:viewRegistro,calendario:viewCalendario,mensile:viewMensile,annuale:viewAnnuale,obiettivi:viewObiettivi,dati:viewDati}[S.tab];
+  $('view').innerHTML=banners()+v();
+  if(S.tab==='obiettivi')updSum();
+}
+function setTab(t){S.tab=t;S.editId=null;if(t==='calendario')calSync();render();}
+function setSY(v){S.sy=+v;S.month=null;S.filter='';S.editId=null;calSync();render();}
+function busy(b){document.body.classList.toggle('busy',b);}
+
+/* ---------- azioni ---------- */
+async function submitEntry(ev){
+  ev.preventDefault();
+  const entry={id:S.editId||'',date:$('f-date').value,hours:parseNum($('f-hours').value),credit:parseNum($('f-credit').value),studies:parseInt($('f-studies').value,10)||0,notes:$('f-notes').value.trim()};
+  if(!entry.date){toast('Inserisci la data.');return;}
+  if(!entry.hours&&!entry.credit&&!entry.studies){toast('Inserisci almeno ore o studi biblici.');return;}
+  busy(true);
+  try{
+    const edited=!!S.editId;
+    S.data=await run('saveEntry',entry);
+    S.sy=syOf(entry.date);S.lastDate=entry.date;S.editId=null;S.filter='';
+    toast(edited?'Modifiche salvate.':'Attività aggiunta.');
+  }catch(e){toast(errMsg(e));}
+  busy(false);render();
+}
+function startEdit(id){S.editId=id;render();window.scrollTo({top:0});}
+function cancelEdit(){S.editId=null;render();}
+async function delEntry(id){
+  if(!confirm('Eliminare questa attività?'))return;
+  busy(true);
+  try{S.data=await run('deleteEntry',id);toast('Attività eliminata.');}catch(e){toast(errMsg(e));}
+  busy(false);render();
+}
+function fillAll(){
+  const v=$('g-all').value;
+  document.querySelectorAll('[data-goal]').forEach(i=>i.value=v);updSum();
+}
+function updSum(){
+  let s=0;document.querySelectorAll('[data-goal]').forEach(i=>s+=parseNum(i.value));
+  $('g-sum').textContent='Somma degli obiettivi mensili: '+fmt(s)+' ore.';
+}
+async function saveAnnualGoal(ev){
+  ev.preventDefault();
+  busy(true);
+  try{S.data=await run('saveGoals',[{type:'annuale',key:String(S.sy),hours:parseNum($('g-year').value)}]);toast('Obiettivo annuale salvato.');}
+  catch(e){toast(errMsg(e));}
+  busy(false);render();
+}
+async function saveMonthlyGoals(ev){
+  ev.preventDefault();
+  const list=monthsOf(S.sy).map(o=>({type:'mensile',key:o.key,hours:parseNum($('g-'+o.key).value)}));
+  busy(true);
+  try{S.data=await run('saveGoals',list);toast('Obiettivi mensili salvati.');}
+  catch(e){toast(errMsg(e));}
+  busy(false);render();
+}
+
+/* ---------- importazione CSV ---------- */
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function normDate(s){
+  s=String(s||'').trim();
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+'-'+m[2]+'-'+m[3];
+  m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  return '';
+}
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  const first=text.split(/\r?\n/,1)[0];
+  const sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
+    else if(c==='"')q=true;
+    else if(c===sep){row.push(cell);cell='';}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);cell='';rows.push(row);row=[];}
+    else cell+=c;
+  }
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function csvToData(text){
+  const rows=parseCSV(text);
+  if(rows.length<2)throw new Error('Il file CSV è vuoto.');
+  const header=rows[0].map(h=>h.trim().toLowerCase());
+  const col=(...n)=>header.findIndex(h=>n.some(x=>h.includes(x)));
+  const body=rows.slice(1);
+  if(col('tipo')>=0&&col('chiave')>=0){
+    const iT=col('tipo'),iK=col('chiave'),iO=col('ore');
+    return{entries:[],goals:body.map(r=>({type:(r[iT]||'').trim().toLowerCase(),key:(r[iK]||'').trim(),hours:num(r[iO])}))};
+  }
+  const iD=col('data'),iH=col('servizio'),iS=col('studi'),iC=col('abbuono'),iN=col('note'),iI=header.indexOf('id');
+  if(iD<0)throw new Error('Intestazione non riconosciuta: servono le colonne Data, Ore di servizio, Studi biblici, Ore abbuono, Note.');
+  const seen={},entries=[];
+  body.forEach(r=>{
+    const date=normDate(r[iD]);if(!date)return;
+    const rec={date,hours:iH>=0?num(r[iH]):0,studies:iS>=0?num(r[iS]):0,credit:iC>=0?num(r[iC]):0,notes:iN>=0?(r[iN]||'').trim():''};
+    const base=[rec.date,rec.hours,rec.studies,rec.credit,rec.notes].join('|');
+    seen[base]=(seen[base]||0)+1;
+    rec.id=(iI>=0&&(r[iI]||'').trim())?r[iI].trim():'csv-'+hash(base)+'-'+seen[base];
+    entries.push(rec);
+  });
+  return{entries,goals:[]};
+}
+
+/* ---------- promemoria, installazione, scheda Dati e backup ---------- */
+function lsGet(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+function lastBackup(){return lsGet(KEY_BK);}
+function markBackup(){try{localStorage.setItem(KEY_BK,todayIso());}catch(e){}}
+function daysSince(iso){return Math.floor((Date.now()-new Date(iso+'T00:00:00').getTime())/86400000);}
+function banners(){
+  let h='';
+  if(persistFail)h+='<div class="panel warn"><b>Attenzione:</b> il browser non riesce a salvare i dati (spazio esaurito o navigazione privata). Quello che inserisci andrà perso chiudendo la pagina.</div>';
+  const n=S.data.entries.length+S.data.goals.length;
+  if(n&&!S.hideBk){
+    const lb=lastBackup(),ref=lb||lsGet(KEY_FIRST);
+    if(ref){
+      const d=daysSince(ref);
+      if(d>=(lb?30:7))h+=`<div class="panel warn"><b>${lb?'Ultimo backup '+d+' giorni fa.':'Non hai ancora fatto un backup.'}</b> I dati sono solo su questo dispositivo.
+        <div class="actions"><button class="btn" onclick="setTab('dati')">Vai al backup</button><button class="btn ghost" onclick="S.hideBk=true;render()">Più tardi</button></div></div>`;
+    }
+  }
+  return h;
+}
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(S.tab==='dati')render();});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;toast('App installata.');if(S.tab==='dati')render();});
+function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+async function installApp(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  try{await deferredPrompt.userChoice;}catch(e){}
+  deferredPrompt=null;render();
+}
+// se i dati cambiano da un'altra finestra dell'app, li ricarico
+window.addEventListener('storage',e=>{
+  if(e.key!==KEY)return;
+  S.data=api.getAll();
+  const t=(document.activeElement||{}).tagName||'';
+  if(!/INPUT|TEXTAREA|SELECT/.test(t))render();
+});
+
+function viewDati(){
+  const lb=lastBackup();
+  const pers=persisted===true?'attiva':(persisted===false?'non concessa dal browser':'non disponibile');
+  const install=isStandalone()
+    ?'<p>Stai usando l\'app installata.</p>'
+    :`${deferredPrompt?'<div class="actions" style="margin:0 0 12px"><button class="btn" onclick="installApp()">Installa l\'app</button></div>':''}
+      <p>Android (Chrome): menu a tre puntini, poi "Installa app". iPhone e iPad (Safari): pulsante Condividi, poi "Aggiungi alla schermata Home". Computer (Chrome o Edge): icona di installazione nella barra degli indirizzi.</p>
+      <p><b>Installa l'app prima di inserire i dati.</b> Su iPhone e iPad l'app installata ha un archivio separato da quello di Safari: i dati inseriti nel browser non compaiono nell'app. Se ne hai già, scarica un backup e importalo dall'app installata.</p>`;
+  return `<h2>Dati e backup</h2>
+  <div class="panel annual">
+    <h3>Dove sono salvati i dati</h3>
+    <p>I dati restano su questo dispositivo, dentro l'app, e non vengono inviati a nessun server. Non esiste una copia online: se i dati dell'app vengono cancellati o cambi telefono, senza un backup li perdi.</p>
+    <p class="muted">Attività: <b>${S.data.entries.length}</b>. Obiettivi: <b>${S.data.goals.length}</b>. Ultimo backup: <b>${lb?fmtDate(lb):'mai'}</b>. Archiviazione protetta dal browser: <b>${pers}</b>.</p>
+    <div class="actions"><button class="btn" onclick="exportJson()">Scarica backup completo (JSON)</button><button class="btn ghost" onclick="exportCsv()">Scarica attività in CSV (Excel)</button></div>
+  </div>
+  <div class="panel monthly">
+    <h3>Installazione</h3>
+    ${install}
+  </div>
+  <div class="panel">
+    <h3>Quando potresti perdere i dati</h3>
+    <ul class="cases">
+      <li>Cancelli i dati del sito o dell'app dalle impostazioni del telefono o del browser. Cancellare solo la cache non li tocca.</li>
+      <li>Su iPhone e iPad rimuovi l'icona dell'app dalla schermata Home.</li>
+      <li>Apri l'app da un altro browser, profilo o dispositivo: lì i dati non ci sono.</li>
+      <li>Usi la navigazione in incognito o privata.</li>
+      <li>Ripristini, cambi, perdi o rompi il telefono.</li>
+      <li>L'indirizzo del sito cambia (nuovo nome utente GitHub o dominio): il nuovo indirizzo parte vuoto.</li>
+    </ul>
+  </div>
+  <div class="panel monthly">
+    <h3>Importa</h3>
+    <p>Scegli un backup JSON oppure un file CSV, ad esempio scaricato dal foglio "Registro" o "Obiettivi" della versione Google. I dati si aggiungono a quelli esistenti e le attività già presenti non vengono duplicate.</p>
+    <input type="file" id="imp" accept=".json,.csv,text/csv,application/json" onchange="importFile(this)">
+    <p style="margin-top:14px">Oppure incolla qui il testo copiato (backup JSON o CSV):</p>
+    <textarea id="paste" rows="4" placeholder="Incolla qui il testo"></textarea>
+    <div class="actions"><button class="btn ghost" type="button" onclick="importText()">Importa da testo</button></div>
+  </div>
+  <div class="panel">
+    <h3>Elimina tutti i dati</h3>
+    <p class="muted">Cancella attività e obiettivi da questo dispositivo, senza possibilità di recupero. Scarica prima un backup.</p>
+    <div class="actions"><button class="btn ghost" style="color:var(--danger)" onclick="clearAll()">Elimina tutto</button></div>
+  </div>`;
+}
+
+/* ---------- download dei file, con alternative per il cellulare ---------- */
+let sheetUrl='',sheetFile=null,sheetDone=null;
+function closeSheet(){
+  const s=$('sheet');if(s){s.hidden=true;s.innerHTML='';}
+  if(sheetUrl){const u=sheetUrl;sheetUrl='';setTimeout(()=>URL.revokeObjectURL(u),500);}
+  sheetFile=null;sheetDone=null;
+}
+function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));}
+function download(name,mime,text,opts){
+  opts=opts||{};
+  const blob=new Blob([text],{type:mime});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';
+  document.body.appendChild(a);
+  try{a.click();}catch(e){}
+  a.remove();
+  if(!isMobile()){setTimeout(()=>URL.revokeObjectURL(url),60000);if(opts.onDone)opts.onDone();return;}
+  openSheet(name,mime,url,blob,opts);
+}
+function openSheet(name,mime,url,blob,opts){
+  closeSheet();sheetUrl=url;sheetDone=opts.onDone||null;
+  try{sheetFile=new File([blob],name,{type:mime});}catch(e){sheetFile=null;}
+  const canShare=!!(sheetFile&&navigator.share&&navigator.canShare&&navigator.canShare({files:[sheetFile]}));
+  const data=JSON.stringify({app:'registro-ore',version:1,entries:S.data.entries,goals:S.data.goals});
+  $('sheet').innerHTML=`<div class="sheet-card" role="dialog" aria-modal="true" aria-label="Salva il file">
+    <h3>Salva ${esc(name)}</h3>
+    <p class="muted">${sheetDone?'Salva il file in un posto sicuro (File, Drive...), poi tocca "Ho salvato il backup".':'Il download dovrebbe essere partito.'} Se non lo vedi nei download, usa uno di questi pulsanti.</p>
+    <a class="btn" href="${url}" download="${esc(name)}">Scarica ${esc(name)}</a>
+    ${canShare?'<button class="btn ghost" type="button" onclick="shareFile()">Condividi o salva in File o Drive</button>':''}
+    <details style="margin-top:14px"><summary>Se nulla funziona: copia i dati come testo</summary>
+      <p class="muted">Incolla il testo in una nota. Per ripristinarlo vai su Dati e backup e usa "Importa da testo".</p>
+      <textarea id="sh-ta" readonly>${esc(data)}</textarea>
+      <button class="btn ghost" type="button" onclick="copyTa()">Copia il testo</button>
+    </details>
+    ${sheetDone?'<button class="btn" type="button" onclick="confirmSheet()">Ho salvato il backup</button>':''}
+    <button class="btn ghost" type="button" onclick="closeSheet()">Chiudi</button>
+  </div>`;
+  $('sheet').hidden=false;
+}
+async function shareFile(){
+  if(!sheetFile)return;
+  try{await navigator.share({files:[sheetFile],title:sheetFile.name});}
+  catch(e){if(!e||e.name!=='AbortError')toast('Condivisione non riuscita: '+((e&&e.message)||e));}
+}
+async function copyTa(){
+  const ta=$('sh-ta');ta.focus();ta.select();
+  let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(e2){}}
+  toast(ok?'Testo copiato.':'Copia non riuscita: tieni premuto sul testo e scegli Copia.');
+}
+function confirmSheet(){const f=sheetDone;closeSheet();if(f)f();}
+
+function exportJson(){
+  download('registro-ore-'+todayIso()+'.json','application/json',
+    JSON.stringify({app:'registro-ore',version:1,exported:new Date().toISOString(),entries:S.data.entries,goals:S.data.goals},null,2),
+    {onDone:()=>{markBackup();toast('Backup registrato.');if(S.tab==='dati')render();}});
+}
+function csvCell(v){const s=String(v);return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportCsv(){
+  const rows=[['Data','Ore di servizio','Studi biblici','Ore abbuono','Note']];
+  [...S.data.entries].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>rows.push([e.date,String(e.hours).replace('.',','),e.studies,String(e.credit).replace('.',','),e.notes]));
+  download('registro-ore-'+todayIso()+'.csv','text/csv;charset=utf-8','\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'));
+}
+async function importFile(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  busy(true);
+  try{
+    const text=await f.text();
+    const obj=(/\.json$/i.test(f.name)||text.trim().startsWith('{'))?JSON.parse(text):csvToData(text);
+    const r=await run('importData',obj);
+    S.data=r.data;
+    toast('Importate '+r.entries+' attività e '+r.goals+' obiettivi.');
+  }catch(e){toast(errMsg(e));}
+  inp.value='';busy(false);render();
+}
+async function importText(){
+  const t=($('paste').value||'').trim();
+  if(!t){toast('Incolla prima il testo.');return;}
+  busy(true);
+  try{
+    const obj=t.startsWith('{')?JSON.parse(t):csvToData(t);
+    const r=await run('importData',obj);
+    S.data=r.data;$('paste').value='';
+    toast('Importate '+r.entries+' attività e '+r.goals+' obiettivi.');
+  }catch(e){toast(errMsg(e));}
+  busy(false);render();
+}
+async function clearAll(){
+  if(!confirm('Eliminare TUTTE le attività e gli obiettivi da questo dispositivo? L\'operazione non si può annullare.'))return;
+  S.data=await run('clearAll');toast('Dati eliminati.');render();
+}
+
+/* ---------- avvio ---------- */
+S.data=api.getAll();
+render();
+askPersist();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Registro ore",
+  "short_name": "Registro ore",
+  "description": "Ore di servizio, abbuono, studi biblici e obiettivi dell'anno di servizio",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef1ee",
+  "theme_color": "#5a3de0",
+  "categories": ["productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
